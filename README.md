@@ -41,7 +41,7 @@ D:\T3_Sim
 ├── analysis/analyze.py       指标表、三组实验曲线、模型 vs 仿真、鲁棒性图
 ├── runs/                     CSV 原始数据（8 组）+ 演示视频 mp4
 ├── fig/                      release / impulse / mass±20% / mass_overlay / validate / margins
-├── docs/                     需求对照、建模、控制设计、实验结果、Webots 记录
+├── docs/                     需求对照、建模、控制设计、实验结果、Webots 记录、答辩准备
 └── worlds/ controllers/      Webots 版本的场景与控制器（见 docs/05）
 ```
 
