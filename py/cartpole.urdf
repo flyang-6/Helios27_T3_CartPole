@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Cart-pole for task 3-A.
+
+  The cart is the base link (loaded with useFixedBase=False) and is constrained
+  to a horizontal slide by a prismatic constraint created in sim.py, because
+  this PyBullet build refuses JOINT_REVOLUTE in createConstraint() while
+  multibody revolute joints work fine.
+
+  Parameters match design/gains.json and docs/02_model.md:
+      cart 0.5 kg, 0.30 x 0.18 x 0.10 m
+      rod  0.1 kg, 0.50 m long, CoM 0.25 m above the pivot, hinge at z = +0.05
+      0 rad = upright, +angle = leaning to +X
+-->
+<robot name="cartpole">
+  <link name="cart">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.5"/>
+      <inertia ixx="0.0017667" ixy="0" ixz="0" iyy="0.0041667" iyz="0" izz="0.0051"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.30 0.18 0.10"/></geometry>
+      <material name="cart_blue"><color rgba="0.20 0.45 0.75 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="0.30 0.18 0.08"/></geometry>
+    </collision>
+  </link>
+
+  <joint name="hinge" type="continuous">
+    <parent link="cart"/>
+    <child link="pole"/>
+    <origin xyz="0 0 0.05" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <dynamics damping="0" friction="0"/>
+  </joint>
+
+  <link name="pole">
+    <inertial>
+      <origin xyz="0 0 0.25" rpy="0 0 0"/>
+      <mass value="0.1"/>
+      <inertia ixx="0.00208333" ixy="0" ixz="0" iyy="0.00208333" iyz="0" izz="0.0000096"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0.25" rpy="0 0 0"/>
+      <geometry><box size="0.024 0.024 0.50"/></geometry>
+      <material name="pole_gold"><color rgba="0.85 0.65 0.20 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.25" rpy="0 0 0"/>
+      <geometry><box size="0.024 0.024 0.50"/></geometry>
+    </collision>
+  </link>
+</robot>
