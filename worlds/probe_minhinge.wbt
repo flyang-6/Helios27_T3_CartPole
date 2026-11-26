@@ -1,0 +1,51 @@
+#VRML_SIM R2025a utf8
+WorldInfo {
+  title "minimal hinge"
+  basicTimeStep 5
+  gravity 9.81
+}
+Viewpoint {
+  orientation 0 0 1 0
+  position 0 -2.0 1.0
+}
+Background {
+  skyColor [ 0.16 0.18 0.22 ]
+}
+Solid {
+  translation 0 0 0.5
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 0.3 0.3 0.35 roughness 0.6 }
+      geometry Box { size 0.1 0.1 0.05 }
+    }
+    HingeJoint {
+      jointParameters HingeJointParameters {
+        axis 0 1 0
+        anchor 0 0 0
+        position 0.174533
+      }
+      endPoint DEF ARM Solid {
+        translation 0 0 0.2
+        children [
+          Shape {
+            appearance PBRAppearance { baseColor 0.2 0.8 0.3 roughness 0.5 }
+            geometry Box { size 0.02 0.02 0.4 }
+          }
+        ]
+        boundingObject Box { size 0.02 0.02 0.4 }
+        physics Physics {
+          density -1
+          mass 0.1
+        }
+      }
+    }
+  ]
+  boundingObject Box { size 0.1 0.1 0.05 }
+}
+Robot {
+  name "probe"
+  controller "supervisor"
+  controllerArgs [ "1.0" "ARM" "0.1" ]
+  supervisor TRUE
+  translation 0 0 2
+}
