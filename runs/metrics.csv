@@ -1,0 +1,9 @@
+run,t_settle_s,peak_deg,steady_deg,max_cart_m,final_cart_m,max_force_N,rms_force_N,fell
+pd_release,0.83,10.0,0.0024,0.0788,0.002,10.472,0.503,False
+pd_impulse,2.385,11.333,-0.012,0.1718,-0.0097,15.0,1.404,False
+pd_mass_plus20,0.84,10.0,0.0024,0.0782,0.0019,10.472,0.504,False
+pd_mass_minus20,0.82,10.0,0.0025,0.0795,0.002,10.472,0.503,False
+lqr_release,0.752,10.0,-0.0001,0.0783,0.0,9.894,0.411,False
+lqr_impulse,4.085,11.646,0.0019,0.17,0.0,15.0,1.411,False
+lqr_mass_plus20,0.745,10.0,-0.0,0.0777,0.0,9.894,0.412,False
+lqr_mass_minus20,0.762,10.0,-0.0001,0.079,0.0,9.894,0.411,False
