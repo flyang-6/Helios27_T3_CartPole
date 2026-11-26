@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+# 运行时生成的 URDF 变体（质量摄动实验用，sim.py 会自动重建）
+py/cartpole_m*.urdf
+# Webots 运行日志
+runs/logs/
