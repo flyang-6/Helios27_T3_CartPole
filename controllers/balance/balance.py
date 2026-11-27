@@ -1,4 +1,4 @@
-﻿"""PD / LQR balance controller for the Webots cart-pole.
+"""PD / LQR balance controller for the Webots cart-pole.
 
 controllerArgs in the .wbt file:
     ["<algo: pd|lqr|off|const>", "<csv path>", "<impulse force N>",
@@ -16,6 +16,7 @@ time and the data collected so far is still on disk.
 """
 
 import csv
+import math
 import json
 import sys
 
@@ -121,6 +122,12 @@ def main():
 
         if abs(th) > 1.2:
             break
+
+        # one status line per simulated second: makes the Console readable while
+        # learning / demoing, negligible cost in batch runs
+        if rows % 200 == 0:
+            print(f"[balance] {algo} t={t:5.2f}s  theta={math.degrees(th):7.2f}deg  "
+                  f"x={x:7.3f}m  u={u:6.2f}N", flush=True)
 
     f.flush()
     f.close()
