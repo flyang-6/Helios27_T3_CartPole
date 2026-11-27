@@ -41,7 +41,7 @@ D:\T3_Sim
 ├── analysis/analyze.py       指标表、三组实验曲线、模型 vs 仿真、鲁棒性图
 ├── runs/                     CSV 原始数据（8 组）+ 演示视频 mp4
 ├── fig/                      release / impulse / mass±20% / mass_overlay / validate / margins
-├── docs/                     需求对照、建模、控制设计、实验结果、Webots 记录、答辩准备
+├── docs/                     需求对照、建模、控制设计、实验结果、Webots 记录、答辩准备、从零学习计划
 └── worlds/ controllers/      Webots 版本的场景与控制器（见 docs/05）
 ```
 
@@ -50,21 +50,24 @@ D:\T3_Sim
 环境：Windows + Python 3.12（`numpy scipy matplotlib pybullet imageio imageio-ffmpeg`）。
 所有路径都在 D 盘，避免用户名里的中文影响部分库。
 
+> 注意：这台机器的 `python` 指向 msys64 自带的 3.14（没装这些依赖），直接 `python xx.py` 会报
+> `ModuleNotFoundError`。**统一用 `py -3.12`**，它才是装了依赖的 3.12。
+
 ```powershell
 # 1) 设计阶段：线性/非线性模型增益扫描（出 design/gains_model.json 与对比图）
-python design\run_design.py
+py -3.12 design\run_design.py
 
 # 2) 在仿真对象上整定增益（约 3 分钟，出 design/gains_py.json）
-python py\tune.py
+py -3.12 py\tune.py
 
 # 3) 跑 8 组实验，输出 runs\py_*.csv（约 20 秒）
-python py\sim.py
+py -3.12 py\sim.py
 
 # 4) 出指标表与图
-python analysis\analyze.py
+py -3.12 analysis\analyze.py
 
 # 5) 额外生成 3 段演示视频（可选，约 1 分钟）
-python py\sim.py --video
+py -3.12 py\sim.py --video
 ```
 
 `runs\metrics.csv` 是全部指标，`runs\margins.csv` 是增益缩放稳定域，`runs\logs\` 是 Webots 尝试的日志。
