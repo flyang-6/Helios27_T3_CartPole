@@ -43,6 +43,7 @@ D:\T3_Sim
 ├── runs/                     CSV 原始数据（8 组）+ 演示视频 mp4
 ├── fig/                      release / impulse / mass±20% / mass_overlay / validate / margins
 ├── docs/                     需求对照、建模、控制设计、实验结果、Webots 记录、答辩、学习计划、注意事项、Webots 入门
+├── docs/ai_sessions/         与 AI Agent 的会话记录（考核提交项）
 └── worlds/ controllers/      Webots 版本的场景与控制器（见 docs/05）
 ```
 
