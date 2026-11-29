@@ -39,9 +39,10 @@ D:\T3_Sim
 │   ├── gains.json            最终增益（仿真整定后，仿真与文档共用）
 │   └── gains_model.json      纯模型设计的增益（对照用）
 ├── analysis/analyze.py       指标表、三组实验曲线、模型 vs 仿真、鲁棒性图
+├── ppt/                      答辩幻灯片（13 页，A_答辩.pptx）与生成脚本
 ├── runs/                     CSV 原始数据（8 组）+ 演示视频 mp4
 ├── fig/                      release / impulse / mass±20% / mass_overlay / validate / margins
-├── docs/                     需求对照、建模、控制设计、实验结果、Webots 记录、答辩准备、从零学习计划
+├── docs/                     需求对照、建模、控制设计、实验结果、Webots 记录、答辩、学习计划、注意事项、Webots 入门
 └── worlds/ controllers/      Webots 版本的场景与控制器（见 docs/05）
 ```
 
