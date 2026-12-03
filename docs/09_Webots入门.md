@@ -23,11 +23,27 @@
 |---|---|
 | 开始菜单 | 搜 `Webots` → 点 **Webots R2025a** |
 | 快捷方式 | 双击 `D:\Webots\Webots.lnk` |
-| 命令行 | `D:\Webots\msys64\mingw64\bin\webotsw.exe` |
+| 命令行（**最稳**） | 见下面"带世界启动" |
 
-**你会看到**：第一次启动会弹一个 **"Welcome to Webots R2025a"** 窗口，直接关掉（右上角 ×）或点里面的 Open。
+**带世界启动（推荐，能跳过欢迎窗口）**：
 
-> 如果双击没反应：等 10 秒（首次启动慢）；还不行就看 `docs/08` 第 2 条（WEBOTS_HOME）。
+```powershell
+$env:WEBOTS_HOME='D:\Webots'
+& 'D:\Webots\msys64\mingw64\bin\webotsw.exe' 'D:\T3_Sim\worlds\play_cart_pole.wbt'
+```
+
+第一次启动（不带世界）会弹 **"Welcome to Webots R2025a"**：
+这是选主题的一次性设置，**点最下面那条长按钮 "Start Webots with the selected theme."**，
+不要点右上角的 X —— 那时它是唯一的窗口，点 X 等于关掉整个程序（看着就像"卡退"）。
+
+> 如果**每次**都弹这个窗口，说明上一次是被 X 关掉的（主题设置没存下来），照上面点按钮即可。
+
+### 关于"老是卡退"（两种情况，都不是崩溃）
+
+| 现象 | 原因 | 解决 |
+|---|---|---|
+| 启动后在欢迎窗口点 X，程序直接没了 | 关闭唯一窗口 = 退出 Webots | 点最下面那条长按钮；或用上面的"带世界启动" |
+| 打开 `exp_*.wbt` 按 ▶，几秒后程序自己关了 | 这些场景里有 Supervisor，跑到 8.2 s 会调用 `simulationQuit()`（为批处理设计的） | 已修：现在**只有批处理模式**才会自动退出，GUI 里不会；想练手用 `play_cart_pole.wbt`（没有 Supervisor） |
 
 ---
 

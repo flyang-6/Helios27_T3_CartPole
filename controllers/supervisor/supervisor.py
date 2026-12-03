@@ -1,7 +1,16 @@
-﻿"""Supervisor used for plant checks: ends the run and logs a DEF node's pose.
+"""Supervisor: ends batch runs, and (optionally) logs a DEF node's pose.
 
-controllerArgs: ["<t_end>", "<DEF name>", "<log period s>"]
-Writes to runs/<DEF name>_pose.csv
+controllerArgs: ["<t_end>", "<DEF name, optional>", "<log period s, optional>"]
+
+Behaviour depends on the simulation mode on purpose:
+
+* head-less batch runs (`--batch --mode=fast`, mode == SIMULATION_MODE_FAST)
+  stop at t_end via simulationQuit(), so a run always terminates and the CSV is
+  closed -- this is what tools/run_experiments.py relies on;
+* interactive GUI runs (realtime) keep running instead.  Calling
+  simulationQuit() in the GUI *closes Webots itself*, which looks exactly like
+  "the app crashed" -- that is what happened when these worlds were opened by
+  hand in the GUI.
 """
 
 import csv
@@ -18,32 +27,36 @@ def main():
     robot = Supervisor()
     timestep = int(robot.getBasicTimeStep())
     node = robot.getFromDef(DEF_NAME) if DEF_NAME else None
-    path = r"D:\T3_Sim\runs\pose_" + (DEF_NAME or "none") + ".csv"
-    f = open(path, "w", newline="", encoding="utf-8")
-    w = csv.writer(f)
-    w.writerow(["t", "x", "y", "z", "com_x", "com_y", "com_z",
-                "qx", "qy", "qz", "qw"])
-    last = -1.0
-    printed = False
+
+    writer = handle = None
+    if node is not None:
+        path = r"D:\T3_Sim\runs\pose_" + DEF_NAME + ".csv"
+        handle = open(path, "w", newline="", encoding="utf-8")
+        writer = csv.writer(handle)
+        writer.writerow(["t", "x", "y", "z", "com_x", "com_y", "com_z",
+                         "qx", "qy", "qz", "qw"])
+
+    last_pose = -1.0
+    last_msg = -10.0
     while robot.step(timestep) != -1:
         t = robot.getTime()
-
-        if node is not None and t - last >= PERIOD:
-            p = node.getPosition()
-            c = node.getCenterOfMass()
-            o = node.getOrientation()
-            w.writerow([round(t, 4)] + [round(v, 6) for v in p] +
-                       [round(v, 6) for v in c] + [round(v, 6) for v in o])
-            f.flush()
-            last = t
+        if node is not None and t - last_pose >= PERIOD:
+            writer.writerow([round(t, 4)] + [round(v, 6) for v in node.getPosition()] +
+                            [round(v, 6) for v in node.getCenterOfMass()] +
+                            [round(v, 6) for v in node.getOrientation()])
+            handle.flush()
+            last_pose = t
         if t >= T_END:
-            print(f"[supervisor] t={t:.3f} s -> quit")
-            robot.simulationQuit(0)
-            break
-    f.close()
+            if robot.simulation_mode == Supervisor.SIMULATION_MODE_FAST:
+                print(f"[supervisor] t={t:.3f} s -> quit (batch mode)")
+                robot.simulationQuit(0)
+                break
+            if t - last_msg >= 1.0:
+                print(f"[supervisor] t={t:.3f} s  GUI 模式不自动退出，按工具栏 ⏸ 自己停")
+                last_msg = t
+    if handle:
+        handle.close()
 
 
 if __name__ == "__main__":
     main()
-
-
