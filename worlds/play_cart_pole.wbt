@@ -39,7 +39,7 @@ Solid {
 Robot {
   name "cart_pole"
   controller "balance"
-  controllerArgs [ "pd" "D:/T3_Sim/runs/pd_release.csv" "0" "1" "0.1" "0" ]
+  controllerArgs [ "pd" "D:/T3_Sim/runs/play.csv" "0" "1" "0.1" "0" ]
   children [
     SliderJoint {
       jointParameters JointParameters {
