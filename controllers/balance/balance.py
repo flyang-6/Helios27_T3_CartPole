@@ -79,10 +79,9 @@ def main():
     cart_ps = robot.getDevice("cart_ps")
     pole_ps = robot.getDevice("pole_ps")
     gyro = robot.getDevice("pole_gyro")
-    pole_motor = robot.getDevice("pole_motor")
 
-    # force mode: the motor is switched by setForce() each step (see Webots force_control example)
-    if motor: motor.enableForceFeedback(TIME_STEP)
+    # force mode: the motor is switched by setForce() each step (see Webots force_control example).
+    # No force feedback: the motor's parent Solid is the static Robot, so the API would warn.
     if cart_ps: cart_ps.enable(TIME_STEP)
     if pole_ps:
         pole_ps.enable(TIME_STEP)
@@ -93,7 +92,7 @@ def main():
     x_prev = cart_ps.getValue() if cart_ps else 0.0
     f = open(csv_path, "w", newline="", encoding="utf-8")
     w = csv.writer(f)
-    w.writerow(["t", "x", "xd", "theta", "thetadot", "u", "u_actual"])
+    w.writerow(["t", "x", "xd", "theta", "thetadot", "u"])
     rows = 0
 
     while robot.step(TIME_STEP) != -1:
@@ -101,7 +100,7 @@ def main():
         x = SIGN_FORCE * (cart_ps.getValue() if cart_ps else 0.0)
         th = SIGN_THETA * (pole_ps.getValue() if pole_ps else 0.0)
         thd = SIGN_THETA * (gyro.getValues()[1] if gyro else 0.0)
-        xd = (x - x_prev) / dt
+        xd = 0.0 if rows == 0 else (x - x_prev) / dt
         x_prev = x
 
         u = 0.0 if ctrl is None else float(ctrl([x, xd, th, thd]))
@@ -112,15 +111,14 @@ def main():
             u = max(-force_limit, min(force_limit, u + f_imp))
 
         if motor: motor.setForce(SIGN_FORCE * u)
-        if pole_motor: pole_motor.setTorque(0.0)
         w.writerow([round(t, 4), round(x, 6), round(xd, 6),
-                    round(th, 6), round(thd, 6), round(u, 4),
-                    round(motor.getForceFeedback() if motor else 0.0, 4)])
+                    round(th, 6), round(thd, 6), round(u, 4)])
         rows += 1
         if rows % 20 == 0:
             f.flush()
 
-        if abs(th) > 1.2:
+        if abs(th) > 1.6:                      # 90 度以上 = 已经倒了，结束本次记录
+            print(f"[balance] 摆角 {math.degrees(th):.0f} 度，判定失稳，结束本次运行")
             break
 
         # one status line per simulated second: makes the Console readable while
